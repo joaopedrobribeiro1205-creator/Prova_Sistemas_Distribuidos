@@ -1,0 +1,46 @@
+services:
+  servidor:
+    build: ./servidor
+    container_name: servidor_ingressos
+    environment:
+      PORT: 5000
+      INGRESSOS_INICIAIS: 100
+
+  cliente1:
+    build: ./cliente
+    container_name: cliente_1
+    depends_on:
+      - servidor
+    environment:
+      SERVER_HOST: servidor
+      SERVER_PORT: 5000
+      CLIENTE_NOME: cliente1
+      TOTAL_TENTATIVAS: 5
+      THREADS_POR_CLIENTE: 3
+      ATRASO_INICIAL: 2
+
+  cliente2:
+    build: ./cliente
+    container_name: cliente_2
+    depends_on:
+      - servidor
+    environment:
+      SERVER_HOST: servidor
+      SERVER_PORT: 5000
+      CLIENTE_NOME: cliente2
+      TOTAL_TENTATIVAS: 5
+      THREADS_POR_CLIENTE: 3
+      ATRASO_INICIAL: 2
+
+  cliente3:
+    build: ./cliente
+    container_name: cliente_3
+    depends_on:
+      - servidor
+    environment:
+      SERVER_HOST: servidor
+      SERVER_PORT: 5000
+      CLIENTE_NOME: cliente3
+      TOTAL_TENTATIVAS: 5
+      THREADS_POR_CLIENTE: 3
+      ATRASO_INICIAL: 2
